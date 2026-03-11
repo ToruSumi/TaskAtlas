@@ -1,0 +1,127 @@
+openapi: 3.1.0
+info:
+  title: Annual Plan Viewer API
+  version: 0.1.0
+  description: API contract for loading and validating annual plan data for visualization.
+servers:
+  - url: http://127.0.0.1:8000
+paths:
+  /api/plan:
+    get:
+      summary: Get currently loaded annual plan
+      operationId: getPlan
+      responses:
+        '200':
+          description: Current plan data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanFile'
+  /api/plan/reload:
+    post:
+      summary: Reload plan data from text file
+      operationId: reloadPlan
+      responses:
+        '200':
+          description: Plan reloaded successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [ok]
+                  loadedTasks:
+                    type: integer
+                required: [status, loadedTasks]
+        '422':
+          description: Validation error in input plan file
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+  /:
+    get:
+      summary: Render annual timeline board
+      operationId: renderBoard
+      responses:
+        '200':
+          description: HTML board view
+          content:
+            text/html:
+              schema:
+                type: string
+components:
+  schemas:
+    PlanFile:
+      type: object
+      properties:
+        year:
+          type: integer
+        project_name:
+          type: string
+        timezone:
+          type: string
+        assignees:
+          type: array
+          items:
+            $ref: '#/components/schemas/Assignee'
+        tasks:
+          type: array
+          items:
+            $ref: '#/components/schemas/TaskItem'
+      required: [year, project_name, assignees, tasks]
+    Assignee:
+      type: object
+      properties:
+        id:
+          type: string
+        display_name:
+          type: string
+        role:
+          type: string
+          nullable: true
+        color_hint:
+          type: string
+          nullable: true
+      required: [id, display_name]
+    TaskItem:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        assignee_id:
+          type: string
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        progress:
+          type: integer
+          minimum: 0
+          maximum: 100
+        category:
+          type: string
+          nullable: true
+        note:
+          type: string
+          nullable: true
+      required: [id, title, assignee_id, start_date, end_date, progress]
+    ValidationError:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [error]
+        message:
+          type: string
+        details:
+          type: array
+          items:
+            type: string
+      required: [status, message]
