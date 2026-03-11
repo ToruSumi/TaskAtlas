@@ -1,0 +1,108 @@
+year: 2026
+project_name: TaskAtlas - Annual Planning
+timezone: Asia/Tokyo
+
+assignees:
+  - id: alice
+    display_name: Alice Johnson
+    role: Project Lead
+    color_hint: blue-500
+  - id: bob
+    display_name: Bob Smith
+    role: Developer
+    color_hint: green-500
+  - id: carol
+    display_name: Carol Davis
+    role: QA Engineer
+    color_hint: orange-500
+
+tasks:
+  - id: task_001
+    title: Q1 Planning & Setup
+    assignee_id: alice
+    start_date: 2026-01-05
+    end_date: 2026-03-15
+    progress: 75
+    category: planning
+    note: Core project setup and Q1 kickoff
+
+  - id: task_002
+    title: Q1 Feature Development
+    assignee_id: bob
+    start_date: 2026-01-15
+    end_date: 2026-03-31
+    progress: 50
+    category: development
+    note: Implement core features for Q1 release
+
+  - id: task_003
+    title: Q1 Testing & QA
+    assignee_id: carol
+    start_date: 2026-02-01
+    end_date: 2026-03-31
+    progress: 25
+    category: testing
+    note: Comprehensive testing for Phase 1
+
+  - id: task_004
+    title: Q2 Feature Development
+    assignee_id: bob
+    start_date: 2026-04-01
+    end_date: 2026-06-30
+    progress: 10
+    category: development
+    note: Q2 feature set implementation
+
+  - id: task_005
+    title: Performance Optimization
+    assignee_id: alice
+    start_date: 2026-05-01
+    end_date: 2026-07-31
+    progress: 0
+    category: optimization
+    note: System performance tuning
+
+  - id: task_006
+    title: Q3 Planning
+    assignee_id: alice
+    start_date: 2026-07-01
+    end_date: 2026-09-15
+    progress: 0
+    category: planning
+    note: Q3 objectives and roadmap
+
+  - id: task_007
+    title: Documentation Update
+    assignee_id: carol
+    start_date: 2026-06-01
+    end_date: 2026-08-31
+    progress: 20
+    category: documentation
+    note: Comprehensive documentation for release
+
+  - id: task_008
+    title: User Training
+    assignee_id: alice
+    start_date: 2026-08-01
+    end_date: 2026-09-30
+    progress: 0
+    category: training
+    note: End-user training program
+
+  - id: task_009
+    title: Q4 Maintenance & Support
+    assignee_id: bob
+    start_date: 2026-10-01
+    end_date: 2026-12-31
+    progress: 0
+    category: maintenance
+    note: Production support and bug fixes
+
+  - id: task_010
+    title: Year-End Review
+    assignee_id: alice
+    start_date: 2026-11-01
+    end_date: 2026-12-15
+    progress: 0
+    category: planning
+    note: Annual review and next year planning

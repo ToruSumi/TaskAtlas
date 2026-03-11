@@ -1,0 +1,6 @@
+src/app/domain/models.py
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.mypy_cache/

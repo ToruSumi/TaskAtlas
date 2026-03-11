@@ -1,0 +1,35 @@
+# Ruff configuration for Annual Plan Viewer
+# Additional lint/format rules for strict readability
+
+[lint]
+# Select rules for strict readability
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "C4",     # flake8-comprehensions
+    "UP",     # pyupgrade
+    "ARG",    # flake8-unused-arguments
+    "B",      # flake8-bugbear
+    "A",      # flake8-builtins
+    "C90",    # mccabe
+    "D",      # pydocstyle
+    "PL",     # pylint
+    "RUF",    # ruff-specific rules
+]
+
+ignore = [
+    "D100", # Missing module docstring
+    "D104", # Missing package docstring
+    "E501", # Line too long
+]
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.pydocstyle]
+convention = "google"
+
+[lint.pylint]
+max-args = 6
