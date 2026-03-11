@@ -3,29 +3,45 @@
 {% block content %}
 <header>
     <h1>{{ project_name }} - Annual Plan 2026</h1>
-    <p>Year: {{ year }} | Assignees: {{ assignee_count }} | Tasks: {{ task_count }}</p>
 </header>
 
 <main class="timeline-board">
     <div class="timeline-header">
-        <div class="assignee-column">Assignee</div>
-        <div class="timeline-columns">
-            <!-- Month headers would go here -->
-            Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec
+        <div class="header-assignee">Assignee</div>
+        <div class="header-task">Task</div>
+        <div class="timeline-grid-header">
+            <!-- Month markers -->
+            <div class="months">
+                <div class="month" style="width: 8.33%">Jan</div>
+                <div class="month" style="width: 8.33%">Feb</div>
+                <div class="month" style="width: 8.33%">Mar</div>
+                <div class="month" style="width: 8.33%">Apr</div>
+                <div class="month" style="width: 8.33%">May</div>
+                <div class="month" style="width: 8.33%">Jun</div>
+                <div class="month" style="width: 8.33%">Jul</div>
+                <div class="month" style="width: 8.33%">Aug</div>
+                <div class="month" style="width: 8.33%">Sep</div>
+                <div class="month" style="width: 8.33%">Oct</div>
+                <div class="month" style="width: 8.33%">Nov</div>
+                <div class="month" style="width: 8.33%">Dec</div>
+            </div>
         </div>
     </div>
 
     <div class="timeline-rows">
         {% for row in timeline_rows %}
         <div class="timeline-row">
-            <div class="assignee-column">
+            <div class="row-assignee">
                 <span class="assignee-name">{{ row.assignee_display }}</span>
             </div>
-            <div class="timeline-columns">
+            <div class="row-task">
+                <span class="task-title-label">{{ row.task_title }}</span>
+            </div>
+            <div class="timeline-grid">
                 <div class="task-bar {{ row.progress_color_token }}"
-                     style="margin-left: {{ row.left_percent }}%; width: {{ row.width_percent }}%;"
-                     title="{{ row.task_title }} ({{ row.start_label }} - {{ row.end_label }})">
-                    <span class="task-title">{{ row.task_title }}</span>
+                     style="left: {{ row.left_percent }}%; width: {{ row.width_percent }}%;"
+                     title="{{ row.task_title }} ({{ row.start_label }} - {{ row.end_label }})"
+                     data-state="{{ row.progress_state }}">
                 </div>
             </div>
         </div>
@@ -34,15 +50,15 @@
 </main>
 
 <aside class="legend">
-    <h3>Progress Status Legend</h3>
-    <ul>
-        <li><span class="status-box bg-gray-300"></span> Not Started</li>
-        <li><span class="status-box bg-blue-400"></span> Ahead</li>
-        <li><span class="status-box bg-green-500"></span> On Track</li>
-        <li><span class="status-box bg-orange-400"></span> At Risk</li>
-        <li><span class="status-box bg-red-500"></span> Delayed</li>
-        <li><span class="status-box bg-emerald-600"></span> Completed</li>
-    </ul>
+    <h3>Progress Status</h3>
+    <div class="legend-items">
+        <div class="legend-item"><span class="status-box bg-gray-300"></span> Not Started</div>
+        <div class="legend-item"><span class="status-box bg-blue-400"></span> Ahead</div>
+        <div class="legend-item"><span class="status-box bg-green-500"></span> On Track</div>
+        <div class="legend-item"><span class="status-box bg-orange-400"></span> At Risk</div>
+        <div class="legend-item"><span class="status-box bg-red-500"></span> Delayed</div>
+        <div class="legend-item"><span class="status-box bg-emerald-600"></span> Completed</div>
+    </div>
 </aside>
 
 {% if error %}

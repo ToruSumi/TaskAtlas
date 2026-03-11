@@ -1,0 +1,207 @@
+openapi: 3.1.0
+info:
+  title: Annual Plan Viewer API v2
+  version: 0.2.0
+  description: |
+    API contract for the Annual Plan Viewer with task bar detail display
+    and configurable fiscal year start month.
+    
+    Changes from v0.1.0:
+    - GET / now includes month_labels and fiscal_start_month in rendered context
+    - TimelineRow objects include progress_int for bar text display
+servers:
+  - url: http://127.0.0.1:8000
+paths:
+  /:
+    get:
+      summary: Render annual timeline board
+      operationId: renderBoard
+      description: |
+        Renders the annual timeline board as HTML.
+        Task bars show task name + progress% inline text and tooltip on hover.
+        Calendar axis uses fiscal_start_month setting as origin.
+      responses:
+        '200':
+          description: HTML board view with task bar details and fiscal calendar
+          content:
+            text/html:
+              schema:
+                type: string
+        '500':
+          description: Internal server error (plan file not found or invalid)
+          content:
+            text/html:
+              schema:
+                type: string
+
+  /api/plan:
+    get:
+      summary: Get currently loaded annual plan
+      operationId: getPlan
+      responses:
+        '200':
+          description: Current plan data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanFile'
+        '404':
+          description: Plan file not found
+
+  /api/plan/reload:
+    post:
+      summary: Reload plan data from YAML file
+      operationId: reloadPlan
+      responses:
+        '200':
+          description: Plan reloaded successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [ok]
+                  loadedTasks:
+                    type: integer
+                required: [status, loadedTasks]
+        '422':
+          description: Validation error in plan file
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+
+components:
+  schemas:
+    PlanFile:
+      type: object
+      required: [year, project_name, assignees, tasks]
+      properties:
+        year:
+          type: integer
+          minimum: 1900
+          maximum: 2100
+        project_name:
+          type: string
+        timezone:
+          type: string
+          default: "Asia/Tokyo"
+        assignees:
+          type: array
+          items:
+            $ref: '#/components/schemas/Assignee'
+        tasks:
+          type: array
+          items:
+            $ref: '#/components/schemas/TaskItem'
+
+    Assignee:
+      type: object
+      required: [id, display_name]
+      properties:
+        id:
+          type: string
+        display_name:
+          type: string
+        role:
+          type: string
+          nullable: true
+        color_hint:
+          type: string
+          nullable: true
+
+    TaskItem:
+      type: object
+      required: [id, title, assignee_id, start_date, end_date]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        assignee_id:
+          type: string
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        progress:
+          type: integer
+          minimum: 0
+          maximum: 100
+          default: 0
+        category:
+          type: string
+          nullable: true
+        note:
+          type: string
+          nullable: true
+
+    TimelineRow:
+      type: object
+      description: View model for rendering a single task row in the timeline
+      required: [task_id, assignee_display, task_title, start_label, end_label,
+                 left_percent, width_percent, progress_state, progress_color_token,
+                 progress_int]
+      properties:
+        task_id:
+          type: string
+        assignee_display:
+          type: string
+        task_title:
+          type: string
+        start_label:
+          type: string
+        end_label:
+          type: string
+        left_percent:
+          type: number
+          minimum: 0
+          maximum: 100
+        width_percent:
+          type: number
+          minimum: 0
+          maximum: 100
+        progress_state:
+          type: string
+          enum: [not_started, ahead, on_track, at_risk, delayed, completed]
+        progress_color_token:
+          type: string
+          description: Tailwind CSS class for progress color
+        progress_int:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Integer progress percentage for in-bar text display (NEW in v2)
+
+    MonthLabel:
+      type: object
+      description: Month label with proportional width for calendar axis
+      required: [label, width_pct]
+      properties:
+        label:
+          type: string
+          example: "Apr"
+        width_pct:
+          type: number
+          description: Percentage width of this month within fiscal year
+
+    ValidationError:
+      type: object
+      properties:
+        detail:
+          type: array
+          items:
+            type: object
+            properties:
+              loc:
+                type: array
+                items:
+                  type: string
+              msg:
+                type: string
+              type:
+                type: string

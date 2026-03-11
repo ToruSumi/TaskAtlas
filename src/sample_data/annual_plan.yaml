@@ -20,8 +20,8 @@ tasks:
   - id: task_001
     title: Q1 Planning & Setup
     assignee_id: alice
-    start_date: 2026-01-05
-    end_date: 2026-03-15
+    start_date: 2026-04-05
+    end_date: 2026-06-15
     progress: 75
     category: planning
     note: Core project setup and Q1 kickoff
@@ -29,8 +29,8 @@ tasks:
   - id: task_002
     title: Q1 Feature Development
     assignee_id: bob
-    start_date: 2026-01-15
-    end_date: 2026-03-31
+    start_date: 2026-04-15
+    end_date: 2026-06-30
     progress: 50
     category: development
     note: Implement core features for Q1 release
@@ -38,8 +38,8 @@ tasks:
   - id: task_003
     title: Q1 Testing & QA
     assignee_id: carol
-    start_date: 2026-02-01
-    end_date: 2026-03-31
+    start_date: 2026-04-01
+    end_date: 2026-06-30
     progress: 25
     category: testing
     note: Comprehensive testing for Phase 1

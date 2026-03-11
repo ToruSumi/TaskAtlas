@@ -11,107 +11,168 @@ body {
     background-color: #f5f5f5;
     color: #333;
     line-height: 1.6;
+    padding: 0;
+    margin: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
 }
 
 .container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 20px;
+    width: 100%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
 }
 
 header {
     background: white;
-    padding: 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    padding: 15px 20px;
+    border-bottom: 2px solid #ddd;
+    flex-shrink: 0;
 }
 
 header h1 {
-    font-size: 24px;
-    margin-bottom: 10px;
-}
-
-header p {
-    font-size: 14px;
-    color: #666;
+    font-size: 22px;
+    margin: 0;
 }
 
 .timeline-board {
     background: white;
-    border-radius: 8px;
-    overflow-x: auto;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    border-radius: 0;
 }
 
 .timeline-header {
-    display: flex;
-    border-bottom: 2px solid #ddd;
+    display: grid;
+    grid-template-columns: 140px 200px 1fr;
+    border-bottom: 2px solid #333;
     font-weight: bold;
     background-color: #f9f9f9;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
 }
 
-.assignee-column {
-    flex: 0 0 150px;
-    padding: 15px;
+.header-assignee,
+.header-task {
+    padding: 12px 12px;
     border-right: 1px solid #ddd;
-    text-align: center;
+    text-align: left;
+    font-size: 13px;
+    white-space: nowrap;
 }
 
-.timeline-columns {
-    flex: 1;
-    padding: 15px;
-    min-width: 800px;
+.timeline-grid-header {
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.months {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    border-left: 1px solid #ddd;
+}
+
+.month {
+    flex: 0 0 auto;
+    text-align: center;
+    padding: 12px 0;
+    border-right: 1px solid #e5e5e5;
     font-size: 12px;
+    font-weight: 600;
 }
 
 .timeline-rows {
-    display: flex;
-    flex-direction: column;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .timeline-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: 140px 200px 1fr;
     border-bottom: 1px solid #eee;
-    min-height: 60px;
+    min-height: 50px;
     align-items: center;
+    position: relative;
 }
 
-.timeline-row .assignee-column {
+.timeline-row:hover {
+    background-color: #fafafa;
+}
+
+.row-assignee {
+    padding: 10px 12px;
+    border-right: 1px solid #ddd;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.assignee-name {
+    display: block;
+}
+
+.row-task {
+    padding: 10px 12px;
+    border-right: 1px solid #ddd;
+    font-size: 12px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.task-title-label {
+    display: block;
     font-weight: 500;
 }
 
-.timeline-row .timeline-columns {
+.timeline-grid {
     position: relative;
-    min-height: 60px;
-    display: flex;
-    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 8px 0;
+    border-left: 1px solid #ddd;
 }
 
 .task-bar {
-    height: 40px;
-    border-radius: 4px;
+    position: absolute;
+    height: 32px;
+    border-radius: 3px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 12px;
+    justify-content: flex-start;
+    font-size: 11px;
     font-weight: 500;
-    padding: 0 8px;
+    padding: 0 6px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     cursor: pointer;
-    transition: transform 0.2s;
+    transition: all 0.2s;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
 }
 
 .task-bar:hover {
-    transform: scaleY(1.1);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-}
-
-.task-title {
-    display: inline-block;
+    transform: translateY(-50%) scaleY(1.2);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 20;
 }
 
 /* Progress status colors */
@@ -147,63 +208,95 @@ header p {
 
 .legend {
     background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    margin-bottom: 20px;
+    padding: 15px 20px;
+    border-top: 1px solid #ddd;
+    flex-shrink: 0;
 }
 
 .legend h3 {
-    margin-bottom: 15px;
-    font-size: 16px;
+    margin: 0 0 12px 0;
+    font-size: 14px;
 }
 
-.legend ul {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 10px;
+.legend-items {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 12px;
 }
 
-.legend li {
+.legend-item {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .status-box {
     display: inline-block;
-    width: 20px;
-    height: 20px;
-    border-radius: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+    flex-shrink: 0;
 }
 
 .error-message {
     background-color: #fee;
     border: 1px solid #fcc;
     color: #c33;
-    padding: 15px;
+    padding: 12px 15px;
+    margin: 10px 15px;
     border-radius: 4px;
-    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+/* Scrollbar styling */
+.timeline-rows::-webkit-scrollbar {
+    width: 8px;
+}
+
+.timeline-rows::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.timeline-rows::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.timeline-rows::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+@media (max-width: 1200px) {
+    .timeline-header,
+    .timeline-row {
+        grid-template-columns: 120px 160px 1fr;
+    }
+
+    .row-assignee,
+    .row-task,
+    .header-assignee,
+    .header-task {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
 }
 
 @media (max-width: 768px) {
-    .timeline-board {
-        font-size: 12px;
+    .timeline-header,
+    .timeline-row {
+        grid-template-columns: 100px 130px 1fr;
     }
 
-    .assignee-column {
-        flex: 0 0 100px;
-        padding: 10px;
+    header h1 {
+        font-size: 18px;
     }
 
-    .timeline-columns {
-        padding: 10px;
-        font-size: 11px;
+    .month {
+        font-size: 10px;
+        padding: 8px 2px;
     }
 
     .task-bar {
-        height: 30px;
-        font-size: 11px;
-    }
-}
+        height: 24px;
+        font-size: 10px;
