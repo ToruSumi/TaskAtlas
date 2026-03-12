@@ -6,6 +6,7 @@ Handles reading and deserializing YAML files into PlanFile domain models.
 from pathlib import Path
 
 import yaml
+from pydantic import ValidationError
 
 from src.app.domain.models import PlanFile
 
@@ -37,5 +38,7 @@ def load_plan_from_file(file_path: Path) -> PlanFile:
         plan = PlanFile(**data)
         return plan
 
-    except yaml.YAMLError as e:
-        raise ValueError(f"Invalid YAML format: {e}") from e
+    except yaml.YAMLError as exc:
+        raise ValueError(f"Invalid YAML format: {exc}") from exc
+    except ValidationError as exc:
+        raise ValueError(f"Plan file validation error: {exc}") from exc

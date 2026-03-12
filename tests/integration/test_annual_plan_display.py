@@ -4,13 +4,15 @@ Tests the full flow of loading plan data and rendering the annual board view.
 """
 
 from datetime import date
-from pathlib import Path
+from http import HTTPStatus
 
 import pytest
 from fastapi.testclient import TestClient
 
 from src.app.domain.models import Assignee, PlanFile, TaskItem
 from src.app.main import app
+
+MIN_RENDERED_HTML_LENGTH = 100
 
 
 @pytest.fixture
@@ -57,7 +59,7 @@ class TestAnnualBoardDisplay:
     def test_get_root_returns_html(self, client):
         """Test that annual board GET / returns HTML response."""
         response = client.get("/")
-        assert response.status_code == 200
+        assert response.status_code == HTTPStatus.OK
         assert "text/html" in response.headers["content-type"]
 
     def test_root_response_contains_html_structure(self, client):
@@ -68,7 +70,7 @@ class TestAnnualBoardDisplay:
     def test_root_response_not_empty(self, client):
         """Test that response is not empty."""
         response = client.get("/")
-        assert len(response.text) > 100  # Should have substantial content
+        assert len(response.text) > MIN_RENDERED_HTML_LENGTH  # Should have substantial content
 
 
 class TestAnnualBoardContent:
@@ -77,13 +79,13 @@ class TestAnnualBoardContent:
     def test_board_displays_year_information(self, client):
         """Test that board could display annual scope information."""
         response = client.get("/")
-        assert response.status_code == 200
+        assert response.status_code == HTTPStatus.OK
         # Response should contain HTML, even if plan data is not loaded yet
 
     def test_board_response_is_renderable(self, client):
         """Test that response is valid HTML that can be parsed."""
         response = client.get("/")
-        assert response.status_code == 200
+        assert response.status_code == HTTPStatus.OK
         # Basic check: contains opening and closing HTML tags
         text = response.text.lower()
         assert "<" in text and ">" in text

@@ -3,12 +3,12 @@
 Handles HTML rendering and view endpoints.
 """
 
-from datetime import date, datetime
 import logging
+from datetime import date, datetime
 from pathlib import Path
 
-from fastapi import HTTPException
-from jinja2 import Environment, FileSystemLoader, Template
+from fastapi import Response
+from jinja2 import Environment, FileSystemLoader
 
 from src.app.config import settings
 from src.app.main import app
@@ -50,7 +50,7 @@ async def get_annual_board():
             presentation = prepare_plan_presentation(plan, today)
 
             prep_time = (datetime.now() - start_time).total_seconds()
-            logger.info(f"Plan presentation prepared in {prep_time:.2f}s")
+            logger.info("Plan presentation prepared in %.2fs", prep_time)
 
         except FileNotFoundError:
             # No plan file yet - show placeholder
@@ -64,7 +64,7 @@ async def get_annual_board():
                 "assignee_count": 0,
                 "error": f"Plan file not found at {plan_file}. Create annual_plan.yaml in {settings.data_dir}/ or set DATA_DIR.",
             }
-        except ValueError as e:
+        except ValueError as exc:
             # Validation error
             presentation = {
                 "year": 2026,
@@ -74,9 +74,9 @@ async def get_annual_board():
                 "timeline_rows": [],
                 "task_count": 0,
                 "assignee_count": 0,
-                "error": f"Plan file validation error: {e}",
+                "error": f"Plan file validation error: {exc}",
             }
-            logger.error(f"Plan validation error: {e}")
+            logger.error("Plan validation error: %s", exc)
 
         # Render template
         template = jinja_env.get_template("annual_board.html")
@@ -84,8 +84,8 @@ async def get_annual_board():
 
         return _html_response(html_content)
 
-    except Exception as e:
-        logger.error(f"Error rendering annual board: {e}", exc_info=True)
+    except Exception as exc:
+        logger.error("Error rendering annual board: %s", exc, exc_info=True)
         error_html = """<!DOCTYPE html>
 <html>
 <head><title>Error</title></head>
@@ -107,6 +107,4 @@ def _html_response(content: str, status_code: int = 200):
     Returns:
         FastAPI response with HTML content-type
     """
-    from fastapi import Response
-
     return Response(content=content, status_code=status_code, media_type="text/html")

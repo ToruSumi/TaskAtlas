@@ -13,6 +13,11 @@ from src.app.domain.models import (
     TaskItem,
 )
 
+COMPLETED_PROGRESS = 100.0
+AHEAD_THRESHOLD = 10.0
+ON_TRACK_THRESHOLD = -10.0
+AT_RISK_THRESHOLD = -25.0
+
 
 def calculate_progress_state(
     task: TaskItem,
@@ -42,25 +47,28 @@ def calculate_progress_state(
     elif today > task.end_date:
         expected_progress = 100.0
     else:
-        # Calculate expected progress based on elapsed portion of timeline
-        total_days = (task.end_date - task.start_date).days + 1
-        elapsed_days = (today - task.start_date).days
-        expected_progress = min(
-            100.0,
-            max(0.0, (elapsed_days / total_days) * 100.0),
-        )
+        # Use an inclusive end-date interpretation so the end date reaches 100%.
+        total_span_days = (task.end_date - task.start_date).days
+        if total_span_days == 0:
+            expected_progress = 100.0
+        else:
+            elapsed_days = (today - task.start_date).days
+            expected_progress = min(
+                100.0,
+                max(0.0, (elapsed_days / total_span_days) * 100.0),
+            )
 
     actual_progress = float(task.progress)
     delta = actual_progress - expected_progress
 
     # Classify state based on delta thresholds
-    if actual_progress >= 100.0:
+    if actual_progress >= COMPLETED_PROGRESS:
         state = ProgressState.COMPLETED
-    elif delta >= 10:
+    elif delta >= AHEAD_THRESHOLD:
         state = ProgressState.AHEAD
-    elif delta >= -10:
+    elif delta >= ON_TRACK_THRESHOLD:
         state = ProgressState.ON_TRACK
-    elif delta >= -25:
+    elif delta >= AT_RISK_THRESHOLD:
         state = ProgressState.AT_RISK
     else:
         state = ProgressState.DELAYED
