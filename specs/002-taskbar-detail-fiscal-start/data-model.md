@@ -69,7 +69,7 @@ MonthLabel
 | フィールド名 | 型 | デフォルト | 環境変数 | 説明 |
 |---|---|---|---|---|
 | timezone | str | "Asia/Tokyo" | TIMEZONE | 既存 |
-| data_dir | Path | src/sample_data | DATA_DIR | 既存 |
+| data_dir | Path | src/plans | DATA_DIR | 既存 |
 | debug | bool | False | DEBUG | 既存 |
 | **fiscal_start_month** | **int [1, 12]** | **4** | **FISCAL_START_MONTH** | **NEW** |
 
@@ -105,7 +105,7 @@ Settings.fiscal_start_month ──→ FiscalYear.generate()
 
 ## 状態遷移
 
-`TimelineRow` は計算結果ビューモデルであり、状態遷移は持たない。  
+`TimelineRow` は計算結果ビューモデルであり、状態遷移は持たない。
 `FiscalYear` も不変（イミュータブル）な計算結果として生成される。
 
 ---

@@ -142,7 +142,7 @@ def generate_month_labels(cal_year: int, start_month: int) -> list[dict]:
 
 ---
 
-## Decision 6: sample_data/annual_plan.yaml の調整
+## Decision 6: plans/annual_plan.yaml の調整
 
 **Decision**: サンプルデータの year を `2026` のまま維持し、タスクの start_date/end_date を 2026-04-01〜2027-03-31 の範囲に調整する。fiscal_start_month=4 のデフォルトで正しく表示されることを確認できるようにする。
 

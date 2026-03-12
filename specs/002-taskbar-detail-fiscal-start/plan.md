@@ -16,7 +16,7 @@
 
 **Language/Version**: Python 3.12 (uv 管理), 実行環境 Python 3.13.7
 **Primary Dependencies**: fastapi, uvicorn, pydantic v2, pydantic-settings, jinja2, pyyaml, python-dateutil（すべて uv 管理済み。追加ライブラリ不要）
-**Storage**: YAML ファイル（src/sample_data/annual_plan.yaml）
+**Storage**: YAML ファイル（src/plans/annual_plan.yaml）
 **Testing**: pytest 9.0.2 + httpx (TestClient) + pytest-cov; ドメインロジック 100% C0 カバレッジ目標、テンプレートは除外
 **Target Platform**: Linux サーバー（ローカル開発環境と同一）
 **Project Type**: Web サービス（単一構成）
@@ -69,7 +69,7 @@ src/
 ├── static/
 │   └── css/
 │       └── main.css                  # MODIFY: .task-bar-text, tooltip スタイル追加
-└── sample_data/
+└── plans/
     └── annual_plan.yaml              # MODIFY: 4月始まりデータに調整
 
 tests/

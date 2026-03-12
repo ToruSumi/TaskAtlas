@@ -13,7 +13,7 @@ uv sync
 
 ## 2. Prepare Data File
 
-Create `src/sample_data/annual_plan.yaml`:
+Create `src/plans/annual_plan.yaml`:
 
 ```yaml
 year: 2026

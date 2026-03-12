@@ -28,7 +28,7 @@ FISCAL_START_MONTH=1 uv run uvicorn src.app.main:app --reload
 
 ## 3. Prepare Data File
 
-`src/sample_data/annual_plan.yaml` に年間計画を記述します。4月始まりの例:
+`src/plans/annual_plan.yaml` に年間計画を記述します。4月始まりの例:
 
 ```yaml
 year: 2026
@@ -96,7 +96,7 @@ uv run mypy src/
 ## 7. Troubleshooting
 
 | 症状 | 原因 | 対処 |
-|------|------|------|
+| ---- | ---- | ---- |
 | `FISCAL_START_MONTH must be between 1 and 12` | 設定値が範囲外 | 環境変数を 1〜12 に修正して再起動 |
 | タスクバーが表示されない | タスクの日付が会計年度範囲外 | `annual_plan.yaml` の日付を会計年度内に設定 |
 | カレンダーが1月始まりになる | デフォルト設定のまま | `.env` に `FISCAL_START_MONTH=4` を追加 |

@@ -19,7 +19,7 @@ references: ["spec.md", "plan.md", "research.md", "data-model.md", "contracts/"]
 **Duration**: 1-2 hours
 **Completion Gate**: All dependencies installed, pytest/ruff/ty configured, project structure ready
 
-- [ ] T001 Create project structure per plan.md layout (`src/app/`, `src/sample_data/`, `tests/unit/`, `tests/integration/`, `tests/contract/`)
+- [ ] T001 Create project structure per plan.md layout (`src/app/`, `src/plans/`, `tests/unit/`, `tests/integration/`, `tests/contract/`)
 - [ ] T002 Initialize Python project with `uv init` and create pyproject.toml with FastAPI, Uvicorn, Pydantic v2, Jinja2, htmx, Tailwind CSS, python-dateutil, pytest, pytest-cov, httpx dependencies
 - [ ] T003 [P] Configure ruff.toml with strict readability rules and add lint command to pyproject.toml
 - [ ] T004 [P] Configure type checking baseline (py.typed marker) and add ty check command to pyproject.toml
@@ -35,7 +35,7 @@ references: ["spec.md", "plan.md", "research.md", "data-model.md", "contracts/"]
 
 **⚠️ CRITICAL**: No user story work can begin until Phase 2 is complete
 
-- [ ] T006 [P] Implement YAML plan file loader in `src/app/services/plan_loader.py` with functions to read, parse, and deserialize PlanFile from `src/sample_data/annual_plan.yaml`
+- [ ] T006 [P] Implement YAML plan file loader in `src/app/services/plan_loader.py` with functions to read, parse, and deserialize PlanFile from `src/plans/annual_plan.yaml`
 - [ ] T007 [P] Implement YAML plan validator in `src/app/services/plan_validator.py` with validation rules for PlanFile structure, TaskItem date ranges (start_date <= end_date), progress bounds (0-100), unique IDs, and assignee references
 - [ ] T008 [P] Create ProgressState enum in `src/app/domain/models.py`: `NotStarted`, `Ahead`, `OnTrack`, `AtRisk`, `Delayed`, `Completed`
 - [ ] T009 [P] Implement progress calculation rule in `src/app/domain/progress.py` with function `calculate_progress_state(task: TaskItem, today: date) -> ProgressEvaluation` using research.md Decision 3 formula (expected vs actual delta comparison)
@@ -137,7 +137,7 @@ references: ["spec.md", "plan.md", "research.md", "data-model.md", "contracts/"]
 
 **Purpose**: Improvements affecting multiple user stories, quality gates, documentation, and performance validation
 
-- [ ] T039 [P] Create `src/sample_data/annual_plan.yaml` with realistic test data: 2026 project year, ~10 realistic TaskAtlas project tasks, 2-3 assignees with overlapping tasks, various progress states demonstrated (0%, 25%, 50%, 75%, 100%, overdue)
+- [ ] T039 [P] Create `src/plans/annual_plan.yaml` with realistic test data: 2026 project year, ~10 realistic TaskAtlas project tasks, 2-3 assignees with overlapping tasks, various progress states demonstrated (0%, 25%, 50%, 75%, 100%, overdue)
 - [ ] T040 [P] Implement comprehensive error handling in `src/app/services/plan_validator.py`: catch all validation errors, format actionable messages (e.g., "Line 37: task_id 'task_05' references undefined assignee 'unknown_id'"), add error display partial in templates
 - [ ] T041 [P] Create API error schema and update `src/app/api/routes_api.py`: all endpoints return consistent error response format with status code, message, details array
 - [ ] T042 Create contract tests for all HTTP endpoints in `tests/contract/test_plan_api_contract.py`: GET /, GET /api/plan, POST /api/plan/reload with OpenAPI schema validation
@@ -147,9 +147,9 @@ references: ["spec.md", "plan.md", "research.md", "data-model.md", "contracts/"]
 - [ ] T046 [P] Coverage gap closure: run pytest with coverage report targeting → identify < 100% branches in domain/ and services/, add unit tests to reach 100% C0 for non-UI code
 - [ ] T047 Run final ruff check: `uv run ruff check .` on entire codebase, verify all readability rules pass
 - [ ] T048 Run final ty check: `uv run ty check` on all src/ files and test files with type annotations, verify no type errors remain
-- [ ] T049 Performance validation: run app with sample_data/annual_plan.yaml (100+ tasks if available), measure initial page display time, verify <= 5 seconds per SC-002
+- [ ] T049 Performance validation: run app with plans/annual_plan.yaml (100+ tasks if available), measure initial page display time, verify <= 5 seconds per SC-002
 - [ ] T050 Performance validation: render board, modify YAML with 10 new tasks, trigger reload, measure response time, verify <= 2 seconds per SC-002
-- [ ] T051 Run complete quickstart validation: `uv sync` → create sample_data → `uv run uvicorn` → open browser → add 5 tasks to YAML → reload → verify display updates → stop server → verify clean shutdown
+- [ ] T051 Run complete quickstart validation: `uv sync` → create plans directory → `uv run uvicorn` → open browser → add 5 tasks to YAML → reload → verify display updates → stop server → verify clean shutdown
 - [ ] T052 Update `specs/001-annual-plan-viewer/quickstart.md` with: actual verified commands, screenshots of rendered board (if possible), troubleshooting section for common YAML errors
 
 **Checkpoint**: All quality gates passing, full test coverage achieved, documentation complete, performance targets met, quickstart validated on clean system.

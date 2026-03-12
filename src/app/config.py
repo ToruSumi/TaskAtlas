@@ -14,12 +14,12 @@ class Settings(BaseSettings):
 
     Attributes:
         timezone: Timezone string for date calculations (default: Asia/Tokyo)
-        data_dir: Path to sample_data directory
+        data_dir: Path to plans directory
         debug: Debug mode flag
     """
 
     timezone: str = "Asia/Tokyo"
-    data_dir: Path = Path(__file__).parent.parent / "sample_data"
+    data_dir: Path = Path(__file__).parent.parent / "plans"
     debug: bool = False
 
     model_config = ConfigDict(env_file=".env", env_file_encoding="utf-8")

@@ -62,7 +62,7 @@ async def get_annual_board():
                 "timeline_rows": [],
                 "task_count": 0,
                 "assignee_count": 0,
-                "error": f"Plan file not found at {plan_file}. Create annual_plan.yaml in src/sample_data/",
+                "error": f"Plan file not found at {plan_file}. Create annual_plan.yaml in {settings.data_dir}/ or set DATA_DIR.",
             }
         except ValueError as e:
             # Validation error

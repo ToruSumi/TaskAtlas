@@ -88,7 +88,7 @@ src/
 │   └── static/
 │       ├── css/
 │       └── js/
-└── sample_data/
+└── plans/
   └── annual_plan.yaml
 
 tests/
