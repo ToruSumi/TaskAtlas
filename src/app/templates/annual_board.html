@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header>
+    <h1>{{ project_name }} - Annual Plan {{ year }}</h1>
+</header>
+
+<main class="timeline-board">
+    <div class="timeline-header">
+        <div class="header-assignee">Assignee</div>
+        <div class="header-task">Task</div>
+        <div class="timeline-grid-header">
+            <!-- Month markers -->
+            <div class="months">
+                {% for month_label in month_labels %}
+                <div class="month" style="width: 8.33%">{{ month_label }}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="timeline-rows">
+        {% for row in timeline_rows %}
+        <div class="timeline-row">
+            <div class="row-assignee">
+                <span class="assignee-name">{{ row.assignee_display }}</span>
+            </div>
+            <div class="row-task">
+                <span class="task-title-label">{{ row.task_title }}</span>
+            </div>
+            <div class="timeline-grid">
+                <div class="task-bar {{ row.progress_color_token }}"
+                     style="left: {{ row.left_percent }}%; width: {{ row.width_percent }}%;"
+                     title="{{ row.task_title }} ({{ row.start_label }} - {{ row.end_label }})"
+                     data-state="{{ row.progress_state }}">
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+<aside class="legend">
+    <h3>Progress Status</h3>
+    <div class="legend-items">
+        <div class="legend-item"><span class="status-box bg-gray-300"></span> Not Started</div>
+        <div class="legend-item"><span class="status-box bg-blue-400"></span> Ahead</div>
+        <div class="legend-item"><span class="status-box bg-green-500"></span> On Track</div>
+        <div class="legend-item"><span class="status-box bg-orange-400"></span> At Risk</div>
+        <div class="legend-item"><span class="status-box bg-red-500"></span> Delayed</div>
+        <div class="legend-item"><span class="status-box bg-emerald-600"></span> Completed</div>
+    </div>
+</aside>
+
+{% if error %}
+<div class="error-message">
+    <strong>Error:</strong> {{ error }}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,68 @@
+"""FastAPI application entry point.
+
+Creates and configures the FastAPI application with middleware,
+routes, and lifecycle management.
+"""
+
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+
+from src.app.config import settings
+
+# Configure logging
+logging.basicConfig(
+    level=logging.DEBUG if settings.debug else logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+)
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """Manage application lifecycle: startup and shutdown.
+
+    Args:
+        _app: FastAPI application instance
+    """
+    template_dir = settings.template_dir
+    if not template_dir.exists():
+        raise RuntimeError(f"Template directory not found: {template_dir}")
+
+    logger.info("Loaded Jinja2 templates from %s", template_dir)
+
+    yield
+
+    # Shutdown
+    logger.info("Application shutting down")
+
+
+def create_app() -> FastAPI:
+    """Create and configure FastAPI application.
+
+    Returns:
+        Configured FastAPI application instance
+    """
+    app = FastAPI(
+        title=settings.app_name,
+        description=settings.app_description,
+        version=settings.app_version,
+        lifespan=lifespan,
+    )
+
+    # Mount static files
+    static_dir = settings.static_dir
+    if static_dir.exists():
+        app.mount(settings.static_url_path, StaticFiles(directory=str(static_dir)), name="static")
+        logger.info("Mounted static files from %s", static_dir)
+
+    return app
+
+
+# Create the application instance
+app = create_app()
+
+# Import routes to register them
+from src.app.api import routes_api, routes_web  # noqa: E402, F401
