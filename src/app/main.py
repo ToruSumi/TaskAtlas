@@ -6,7 +6,6 @@ routes, and lifecycle management.
 
 import logging
 from contextlib import asynccontextmanager
-from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
@@ -28,7 +27,7 @@ async def lifespan(_app: FastAPI):
     Args:
         _app: FastAPI application instance
     """
-    template_dir = Path(__file__).parent / "templates"
+    template_dir = settings.template_dir
     if not template_dir.exists():
         raise RuntimeError(f"Template directory not found: {template_dir}")
 
@@ -47,16 +46,16 @@ def create_app() -> FastAPI:
         Configured FastAPI application instance
     """
     app = FastAPI(
-        title="Annual Plan Viewer",
-        description="Browser-based annual project planning and progress visualization",
-        version="0.1.0",
+        title=settings.app_name,
+        description=settings.app_description,
+        version=settings.app_version,
         lifespan=lifespan,
     )
 
     # Mount static files
-    static_dir = Path(__file__).parent / "static"
+    static_dir = settings.static_dir
     if static_dir.exists():
-        app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
+        app.mount(settings.static_url_path, StaticFiles(directory=str(static_dir)), name="static")
         logger.info("Mounted static files from %s", static_dir)
 
     return app

@@ -12,18 +12,9 @@
         <div class="timeline-grid-header">
             <!-- Month markers -->
             <div class="months">
-                <div class="month" style="width: 8.33%">Jan</div>
-                <div class="month" style="width: 8.33%">Feb</div>
-                <div class="month" style="width: 8.33%">Mar</div>
-                <div class="month" style="width: 8.33%">Apr</div>
-                <div class="month" style="width: 8.33%">May</div>
-                <div class="month" style="width: 8.33%">Jun</div>
-                <div class="month" style="width: 8.33%">Jul</div>
-                <div class="month" style="width: 8.33%">Aug</div>
-                <div class="month" style="width: 8.33%">Sep</div>
-                <div class="month" style="width: 8.33%">Oct</div>
-                <div class="month" style="width: 8.33%">Nov</div>
-                <div class="month" style="width: 8.33%">Dec</div>
+                {% for month_label in month_labels %}
+                <div class="month" style="width: 8.33%">{{ month_label }}</div>
+                {% endfor %}
             </div>
         </div>
     </div>

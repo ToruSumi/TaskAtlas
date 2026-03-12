@@ -5,8 +5,9 @@ for presentation layer rendering. Handles position calculation (left_percent,
 width_percent) for timeline grid display.
 """
 
+from calendar import month_abbr
 from collections.abc import Mapping
-from datetime import date
+from datetime import date, timedelta
 
 from src.app.domain.models import (
     Assignee,
@@ -23,46 +24,60 @@ from src.app.domain.progress import (
 def calculate_timeline_positions(
     task: TaskItem,
     year: int,
+    start_month: int = 1,
 ) -> tuple[float, float]:
     """Calculate left and width percentages for timeline grid.
 
-    Positions task within a 1-year timeline (Jan 1 - Dec 31 of given year).
+    Positions task within a 12-month timeline starting from the configured month.
 
     Args:
         task: TaskItem to position
-        year: Year for timeline reference (Jan 1 - Dec 31)
+        year: Start year for timeline reference
+        start_month: Start month for timeline reference (1-12)
 
     Returns:
         Tuple of (left_percent, width_percent) where 0-100 represents
-        the 1-year calendar span
+        the configured 12-month span
     """
-    # Timeline spans Jan 1 to Dec 31 of the given year
-    year_start = date(year, 1, 1)
-    year_end = date(year, 12, 31)
-    year_total_days = (year_end - year_start).days + 1
+    timeline_start, timeline_end = get_timeline_bounds(year, start_month)
+    timeline_total_days = (timeline_end - timeline_start).days + 1
 
-    # Clamp task dates to year range
-    task_start = max(task.start_date, year_start)
-    task_end = min(task.end_date, year_end)
+    # Clamp task dates to the configured timeline range
+    task_start = max(task.start_date, timeline_start)
+    task_end = min(task.end_date, timeline_end)
 
-    # Handle tasks entirely outside the year (should be rare but possible)
-    if task_start > year_end or task_end < year_start:
+    # Handle tasks entirely outside the timeline (should be rare but possible)
+    if task_start > timeline_end or task_end < timeline_start:
         return 0.0, 0.0
 
-    # Calculate left position from year start
-    days_to_start = (task_start - year_start).days
-    left_percent = (days_to_start / year_total_days) * 100.0
+    # Calculate left position from timeline start
+    days_to_start = (task_start - timeline_start).days
+    left_percent = (days_to_start / timeline_total_days) * 100.0
 
     # Calculate width from task span
     task_span_days = (task_end - task_start).days + 1
-    width_percent = (task_span_days / year_total_days) * 100.0
+    width_percent = (task_span_days / timeline_total_days) * 100.0
 
     return left_percent, width_percent
+
+
+def get_timeline_bounds(year: int, start_month: int) -> tuple[date, date]:
+    """Return inclusive start and end dates for a 12-month timeline."""
+    timeline_start = date(year, start_month, 1)
+    next_period_start = date(year + 1, start_month, 1)
+    timeline_end = next_period_start - timedelta(days=1)
+    return timeline_start, timeline_end
+
+
+def build_month_labels(start_month: int) -> list[str]:
+    """Build month labels for the configured 12-month timeline."""
+    return [month_abbr[((start_month - 1 + offset) % 12) + 1] for offset in range(12)]
 
 
 def prepare_timeline_rows(
     plan: PlanFile,
     today: date,
+    start_month: int = 1,
 ) -> list[TimelineRow]:
     """Prepare timeline rows for rendering from plan and task data.
 
@@ -72,6 +87,7 @@ def prepare_timeline_rows(
     Args:
         plan: PlanFile with tasks and assignees
         today: Current date for progress evaluation
+        start_month: Start month for the displayed 12-month timeline
 
     Returns:
         List of TimelineRow objects sorted by assignee then task
@@ -92,7 +108,7 @@ def prepare_timeline_rows(
         eval_ = calculate_progress_state(task, today)
 
         # Calculate timeline positions
-        left_percent, width_percent = calculate_timeline_positions(task, plan.year)
+        left_percent, width_percent = calculate_timeline_positions(task, plan.year, start_month)
 
         # Get color token for progress state
         color_token = progress_state_to_color(eval_.state)

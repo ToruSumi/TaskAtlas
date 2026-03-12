@@ -5,12 +5,12 @@ Handles HTML rendering and view endpoints.
 
 import logging
 from datetime import date, datetime
-from pathlib import Path
 
 from fastapi import Response
 from jinja2 import Environment, FileSystemLoader
 
 from src.app.config import settings
+from src.app.domain.timeline import build_month_labels
 from src.app.main import app
 from src.app.services.plan_loader import load_plan_from_file
 from src.app.services.plan_presenter import prepare_plan_presentation
@@ -18,11 +18,12 @@ from src.app.services.plan_presenter import prepare_plan_presentation
 logger = logging.getLogger(__name__)
 
 # Initialize Jinja2 environment locally
-template_dir = Path(__file__).parent.parent / "templates"
 jinja_env = Environment(
-    loader=FileSystemLoader(str(template_dir)),
+    loader=FileSystemLoader(str(settings.template_dir)),
     autoescape=True,
 )
+jinja_env.globals["app_name"] = settings.app_name
+jinja_env.globals["static_url_path"] = settings.static_url_path
 
 
 @app.get("/")
@@ -36,7 +37,7 @@ async def get_annual_board():
     """
     try:
         # Determine plan file path
-        plan_file = settings.data_dir / "annual_plan.yaml"
+        plan_file = settings.plan_file
 
         # Try to load plan
         try:
@@ -47,7 +48,7 @@ async def get_annual_board():
             today = date.today()
 
             # Prepare presentation data
-            presentation = prepare_plan_presentation(plan, today)
+            presentation = prepare_plan_presentation(plan, today, settings.timeline_start_month)
 
             prep_time = (datetime.now() - start_time).total_seconds()
             logger.info("Plan presentation prepared in %.2fs", prep_time)
@@ -55,21 +56,23 @@ async def get_annual_board():
         except FileNotFoundError:
             # No plan file yet - show placeholder
             presentation = {
-                "year": 2026,
-                "project_name": "Annual Plan Viewer",
+                "year": date.today().year,
+                "project_name": settings.app_name,
                 "timezone": settings.timezone,
+                "month_labels": build_month_labels(settings.timeline_start_month),
                 "assignees": [],
                 "timeline_rows": [],
                 "task_count": 0,
                 "assignee_count": 0,
-                "error": f"Plan file not found at {plan_file}. Create annual_plan.yaml in {settings.data_dir}/ or set DATA_DIR.",
+                "error": f"Plan file not found at {plan_file}. Create {settings.plan_filename} in {settings.data_dir}/ or set DATA_DIR.",
             }
         except ValueError as exc:
             # Validation error
             presentation = {
-                "year": 2026,
-                "project_name": "Annual Plan Viewer",
+                "year": date.today().year,
+                "project_name": settings.app_name,
                 "timezone": settings.timezone,
+                "month_labels": build_month_labels(settings.timeline_start_month),
                 "assignees": [],
                 "timeline_rows": [],
                 "task_count": 0,
@@ -86,9 +89,9 @@ async def get_annual_board():
 
     except Exception as exc:
         logger.error("Error rendering annual board: %s", exc, exc_info=True)
-        error_html = """<!DOCTYPE html>
+        error_html = f"""<!DOCTYPE html>
 <html>
-<head><title>Error</title></head>
+    <head><title>{settings.app_name} Error</title></head>
 <body>
 <h1>Error Loading Annual Plan</h1>
 <p>An error occurred while loading the plan.</p>
